@@ -1,0 +1,60 @@
+/*
+ * Default print stylesheet for markdown-resume-pdf.
+ *
+ * This is plain CSS applied to the HTML that `marked` produces from your markdown.
+ * Point the CLI at your own file with `--css path/to/your.css` to override it
+ * entirely, or copy this file as a starting point and tweak it.
+ *
+ * Kept deliberately plain: one serif/sans stack, sensible margins (set via the
+ * PDF page margin, not here), tidy headings, and page-break rules so headings
+ * don't get stranded at the bottom of a page. ATS parsers read the text layer,
+ * not the styling, so the structure stays simple on purpose.
+ */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Georgia", "Times New Roman", serif;
+  color: #1a1a1a;
+  font-size: 10.8pt;
+  line-height: 1.42;
+  -webkit-print-color-adjust: exact;
+}
+
+h1 {
+  font-size: 19pt;
+  margin: 0 0 2px 0;
+  letter-spacing: 0.2px;
+}
+
+h2 {
+  font-size: 12pt;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin: 16px 0 6px 0;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #999;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 11pt;
+  margin: 11px 0 2px 0;
+  page-break-after: avoid;
+}
+
+h1 + p, h2 + p { margin-top: 4px; }
+p { margin: 0 0 7px 0; }
+ul, ol { margin: 4px 0 8px 0; padding-left: 20px; }
+li { margin: 0 0 3px 0; }
+a { color: #1a1a1a; text-decoration: none; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+hr { border: none; border-top: 1px solid #bbb; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0; }
+td, th { border: 1px solid #ccc; padding: 4px 7px; text-align: left; font-size: 10pt; }
+code { font-family: "SFMono-Regular", Consolas, monospace; font-size: 9.5pt; }
+
+/* The contact line, the first paragraph right under the name, reads as a header. */
+h1 + p { color: #444; font-size: 10pt; }

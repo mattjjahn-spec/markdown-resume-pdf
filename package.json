@@ -1,0 +1,33 @@
+{
+  "name": "markdown-resume-pdf",
+  "version": "1.0.0",
+  "description": "Render a markdown resume (or any short document) into a clean, ATS-friendly PDF using headless Chromium.",
+  "license": "MIT",
+  "main": "src/renderer.js",
+  "bin": {
+    "markdown-resume-pdf": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "src",
+    "styles",
+    "sample-resume.md"
+  ],
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "marked": "^18.0.5",
+    "playwright": "^1.61.1"
+  },
+  "keywords": [
+    "resume",
+    "markdown",
+    "pdf",
+    "playwright",
+    "ats"
+  ]
+}
